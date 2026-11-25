@@ -126,9 +126,12 @@ final class AdminController extends AbstractController
     }
 
     #[Route('/admin/employe/{id}/desactiver', name: 'app_desactiver_employe')]
-    public function annuler(int $id, EntityManagerInterface $entityManager, UserRepository $userRepository): Response
+    public function desactiver(int $id, EntityManagerInterface $entityManager, UserRepository $userRepository): Response
     {
         $user = $userRepository->find($id);
+        if (!$user){
+            throw $this->createNotFoundException();
+        }
         $user->setIsActive(false);
         $user->setRoles([]);
 
