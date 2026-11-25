@@ -13,7 +13,9 @@ final class DetailMenuController extends AbstractController
 public function detail(int $id, MenuRepository $menuRepository): Response
 {
     $menu = $menuRepository->find($id);
-    
+    if (!$menu){
+        throw $this->createNotFoundException();
+    }
     return $this->render('detail_menu/index.html.twig', [
         'menu' => $menu,
     ]);

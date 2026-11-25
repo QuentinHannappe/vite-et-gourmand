@@ -23,6 +23,9 @@ final class CommandeController extends AbstractController
     {
 
     $menu = $menuRepository->find($id);
+    if(!$menu){
+            throw $this->createNotFoundException();
+        }
     
     $commande = new Commandes();
     $user = $this->getUser();
