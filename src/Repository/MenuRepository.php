@@ -43,7 +43,7 @@ class MenuRepository extends ServiceEntityRepository
     }
 
     if (!empty($search->minPersonnes)) {
-        $query->andWhere('m.personnes_min >= :minPersonnes')
+        $query->andWhere('m.personnes_min <= :minPersonnes')
               ->setParameter('minPersonnes', $search->minPersonnes);
     }
 

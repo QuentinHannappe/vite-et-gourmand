@@ -55,7 +55,7 @@ class SearchType extends AbstractType
                 'label' => false,
                 'required' => false,
                 'attr' => [
-                    'placeholder' => 'Min Personnes'
+                    'placeholder' => 'Nombre de Personnes'
                 ],
                 'row_attr' => ['class' => 'd-flex flex-wrap gap-1 flex-nowrap']
             ])
