@@ -13,8 +13,8 @@ class ProfilType extends AbstractType
     {
         $builder
             ->add('nom')
-            ->add('prenom')
-            ->add('telephone')
+            ->add('prenom', null, ['label' => 'Prénom'])
+            ->add('telephone', null, ['label' => 'Téléphone'])
             ->add('adresse')
             ->add('ville')
             ->add('pays')

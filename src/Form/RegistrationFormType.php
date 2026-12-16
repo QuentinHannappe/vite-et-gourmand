@@ -20,8 +20,8 @@ class RegistrationFormType extends AbstractType
         $builder
             ->add('email')
             ->add('nom')
-            ->add('prenom')
-            ->add('telephone')
+            ->add('prenom', null, ['label' => 'Prénom'])
+            ->add('telephone', null, ['label' => 'Téléphone'])
             ->add('adresse')
             ->add('ville')
             ->add('pays')
@@ -36,7 +36,7 @@ class RegistrationFormType extends AbstractType
                     ),
                     new Length(
                         min: 10,
-                        minMessage: 'Votre mot de passe doit contenir {{ limit }} characters',
+                        minMessage: 'Votre mot de passe doit contenir au moins {{ limit }} caractères',
                         // max length allowed by Symfony for security reasons
                         max: 4096,
                     ),
@@ -47,6 +47,7 @@ class RegistrationFormType extends AbstractType
                 ],
             ])
             ->add('agreeTerms', CheckboxType::class, [
+                'label' => "J'accepte les conditions générales de vente",
                 'mapped' => false,
                 'constraints' => [
                     new IsTrue(

@@ -204,7 +204,7 @@ h6 {
 .header {
   color: var(--default-color);
   background-color: var(--background-color);
-  padding: 20px 0;
+  padding: 15px 0;
   transition: all 0.5s;
   z-index: 997;
 }
@@ -668,6 +668,10 @@ section,
   overflow: clip;
 }
 
+.main > section:first-child {
+  padding-top: 0px;
+}
+
 @media (max-width: 1199px) {
   section,
   .section {
@@ -684,24 +688,13 @@ section,
   position: relative;
 }
 .section-title h2 {
-  font-size: 13px;
-  letter-spacing: 1px;
-  font-weight: 400;
-  padding: 0;
-  margin: 0;
-  color: color-mix(in srgb, var(--default-color), transparent 0%);
-  display: inline-block;
-  text-transform: uppercase;
-  font-family: var(--default-font);
-}
-.section-title p {
   color: var(--heading-color);
   margin: 10px 0 0 0;
   font-size: 48px;
   font-weight: 500;
   font-family: var(--heading-font);
 }
-.section-title p .description-title {
+.section-title h2 .description-title {
   color: var(--accent-color);
 }
 

@@ -1,28 +1,30 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello CommandeController!{% endblock %}
+{% block title %}Commander{% endblock %}
 
 {% block body %}
-
+  <div class="container">
     <div class="row justify-content-center">
-       <div class="col-4 mt-4 mb-4">
-    <h2>Commande</h2>
+      <div class="col-12 col-md-6 col-lg-4 my-4">
+        <h2>Commande</h2>
 
-    {{ form_errors(form) }}
+        {{ form_errors(form) }}
 
-    {{ form_start(form) }}
-    {{ form_row(form.date_presta) }}
-    {{ form_row(form.heure_livraison) }}
-      <p><strong>Nom :</strong> {{ app.user.nom | capitalize }}</p>
-      <p><strong>Prénom :</strong> {{ app.user.prenom | capitalize }}</p>
-      <p><strong>Email :</strong> {{ app.user.email }}</p>
-      <p><strong>Téléphone :</strong> {{ app.user.telephone }}</p>
-    {{ form_row(form.adresse_livraison)}}
-    {{ form_row(form.nombre_personnes) }}
-    <p><strong>Prix par personne :</strong> {{ menu.prixParPersonne }}€</p>
-    <p><strong>Réduction de 10%</strong> si vous commandez pour {{ menu.personnesMin + 5 }} personnes ou plus !</p>
-    <p><strong>Livraison gratuite</strong> à Bordeaux — <strong>5€</strong> ailleurs</p>
+        {{ form_start(form) }}
+        {{ form_row(form.date_presta) }}
+        {{ form_row(form.heure_livraison) }}
+          <p><strong>Nom :</strong> {{ app.user.nom|capitalize }}</p>
+          <p><strong>Prénom :</strong> {{ app.user.prenom|capitalize }}</p>
+          <p><strong>Email :</strong> {{ app.user.email }}</p>
+          <p><strong>Téléphone :</strong> {{ app.user.telephone }}</p>
+        {{ form_row(form.adresse_livraison) }}
+        {{ form_row(form.nombre_personnes) }}
+        <p><strong>Prix par personne :</strong> {{ menu.prixParPersonne }}€</p>
+        <p><strong>Réduction de 10%</strong> si vous commandez pour {{ menu.personnesMin + 5 }} personnes ou plus !</p>
+        <p><strong>Livraison gratuite</strong> à Bordeaux — <strong>5€</strong> ailleurs</p>
         <button type="submit" class="btn-getstarted mt-4 mb-4">Valider la commande</button>
-    {{ form_end(form) }}
-    
-    {% endblock %}
+        {{ form_end(form) }}
+      </div>
+    </div>
+  </div>
+{% endblock %}

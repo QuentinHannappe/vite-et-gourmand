@@ -1,68 +1,66 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}{{ menu.titre }}{% endblock %}
+
 {% block body %}
 
-<!-- Chefs Section -->
-    <section id="chefs" class="chefs section">
+  <!-- Chefs Section -->
+  <section id="detail-menu" class="chefs section">
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <p>{{ menu.titre }}</p>
-        <p><h2>{{ menu.description }}</h2></p>
-        <p><h2><strong>Conditions :</strong> {{ menu.conditions }}</h2></p>
-        <p><h2><strong>Prix :</strong> {{ menu.prixParPersonne }}€ / personne</h2></p>
-        <p><h2><strong>Minimum :</strong> {{ menu.personnesMin }} personnes</h2></p>
-        <p><h2><strong>Stock Disponible :</strong> {{ menu.quantiteRestante }}</h2></p>       
-       <p><h2><strong>Régime :</strong>
-    {% for regime in menu.regimes %}
-              {{regime}}
-         {% endfor %}</h2></p>
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+      <h2>{{ menu.titre }}</h2>
+      <ul class="list-unstyled">
+        <li>{{ menu.description }}</li>
+        <li><strong>Conditions :</strong> {{ menu.conditions }}</li>
+        <li><strong>Prix :</strong> {{ menu.prixParPersonne }}€ / personne</li>
+        <li><strong>Minimum :</strong> {{ menu.personnesMin }} personnes</li>
+        <li><strong>Stock disponible :</strong> {{ menu.quantiteRestante }}</li>
+        <li><strong>Régime :</strong>
+          {% for regime in menu.regimes %}
+            {{ regime }}{% if not loop.last %}, {% endif %}
+          {% endfor %}
+        </li>
+      </ul>
          
-     {% if app.user %}
-    <a href="{{ path('app_commande', {'id': menu.id}) }}" class="btn-getstarted">
-        Commander
-    </a>
-{% else %}
-    <a href="{{ path('app_login') }}" class="btn-getstarted">
-        Connectez-vous pour commander
-    </a>
-{% endif %}
+      {% if app.user %}
+        <a href="{{ path('app_commande', {'id': menu.id}) }}" class="btn-getstarted">
+          Commander
+        </a>
+      {% else %}
+        <a href="{{ path('app_login') }}" class="btn-getstarted">
+          Connectez-vous pour commander
+        </a>
+      {% endif %}
+    </div><!-- End Section Title -->
 
-      </div>
+    <div class="container">
 
+      <div class="row gy-4">
 
-
-    </div>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-{% for plat in menu.plats %}
-          <div class="col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+        {% for plat in menu.plats %}
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
             <div class="team-member">
               <div class="member-img">
-                <img src="{{asset(plat.photo)}}" class="img-fluid" alt="">
+                <img src="{{ asset(plat.photo) }}" class="img-fluid" alt="{{ plat.titre }}">
                 
               </div>
               <div class="member-info">
-                <h4>{{plat.titre}}</h4>
-                <span>{{plat.type}}</span>
-                <p>{{plat.description}}</p>
+                <h4>{{ plat.titre }}</h4>
+                <span>{{ plat.type }}</span>
+                <p>{{ plat.description }}</p>
                 <strong>Allergènes :</strong>
-                 {% for allergene in plat.allergenes %}
-                 {{ allergene.libelle }}{% if not loop.last %}, {% endif %}
-                 {% else %}
+                {% for allergene in plat.allergenes %}
+                  {{ allergene.libelle }}{% if not loop.last %}, {% endif %}
+                {% else %}
                   aucun
-                 {% endfor %}
+                {% endfor %}
               </div>
             </div>
           </div><!-- End Chef Team Member -->
-{% endfor %}
+        {% endfor %}
 
+      </div>
     </div>
-<div/>
-
-
+  </section>
 {% endblock %}
