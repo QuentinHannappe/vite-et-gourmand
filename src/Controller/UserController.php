@@ -135,7 +135,7 @@ final class UserController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $avis->setCommande($commande);
-            $avis->setStatut('en attente');
+            $avis->setStatut(Avis::STATUT_EN_ATTENTE);
             $entityManager->persist($avis);
             $entityManager->flush();
             return $this->redirectToRoute('app_profile');

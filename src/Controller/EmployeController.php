@@ -11,6 +11,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
 use App\Repository\AvisRepository;
+use App\Entity\Avis;
 
 
 
@@ -31,7 +32,7 @@ final class EmployeController extends AbstractController
     $commandes = $commandesRepository->findAll();
     }
 
-    $avis = $avisRepository->findBy(['statut' => 'en attente']);
+    $avis = $avisRepository->findBy(['statut' => Avis::STATUT_EN_ATTENTE]);
 
 
         return $this->render('employe/index.html.twig', [

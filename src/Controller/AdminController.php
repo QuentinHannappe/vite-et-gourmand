@@ -19,6 +19,7 @@ use App\Form\EmployeType;
 use Doctrine\ODM\MongoDB\DocumentManager;
 use App\Document\StatistiquesCommandes;
 use App\Repository\MenuRepository;
+use App\Entity\Avis;
 
 
 
@@ -69,7 +70,7 @@ final class AdminController extends AbstractController
     $commandes = $commandesRepository->findAll();
     }
 
-    $avis = $avisRepository->findBy(['statut' => 'en attente']);
+    $avis = $avisRepository->findBy(['statut' => Avis::STATUT_EN_ATTENTE]);
 
 
         return $this->render('admin/index.html.twig', [

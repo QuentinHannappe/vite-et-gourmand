@@ -6,9 +6,15 @@ use App\Repository\AvisRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+
 #[ORM\Entity(repositoryClass: AvisRepository::class)]
 class Avis
 {
+    public const STATUT_EN_ATTENTE = 'en attente';
+    public const STATUT_VALIDE = 'validé';
+    public const STATUT_REFUSE = 'refusé';
+
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
