@@ -31,46 +31,46 @@ final class AdminController extends AbstractController
     #[Route('/admin', name: 'app_admin')]
     public function index(CommandesRepository $commandesRepository, Request $request, Avisrepository $avisRepository, UserRepository $userRepository, DocumentManager $documentManager, MenuRepository $menuRepository): Response
     {
-    $statut = $request->query->get('statut');
-    $client = $request->query->get('client');
-    $employes = $userRepository->findAll();
-    
-    $menuId = $request->query->get('menu_id');
-    $dateDebut = $request->query->get('date_debut');
-    $dateFin = $request->query->get('date_fin');
+        $statut = $request->query->get('statut');
+        $client = $request->query->get('client');
+        $employes = $userRepository->findAll();
 
-    $builder = $documentManager->getRepository(StatistiquesCommandes::class)
-    ->createAggregationBuilder();
+        $menuId = $request->query->get('menu_id');
+        $dateDebut = $request->query->get('date_debut');
+        $dateFin = $request->query->get('date_fin');
 
-    if ($menuId) {
-    $builder->match()->field('menuId')->equals((int)$menuId);
-    }
-    
-    if ($dateDebut && $dateFin) {
-     $builder->match()
-        ->field('date_commande')
-        ->gte(new \DateTime($dateDebut))
-        ->lte(new \DateTime($dateFin));
-}
+        $builder = $documentManager->getRepository(StatistiquesCommandes::class)
+            ->createAggregationBuilder();
 
-    $statsParMenu = $builder
-    ->group()
-        ->field('id')->expression('$menuId')
-        ->field('titre')->first('$titre')
-        ->field('nombreCommandes')->sum(1)
-        ->field('chiffreAffaires')->sum('$prix_total')
-    ->execute()
-    ->toArray();
+        if ($menuId) {
+            $builder->match()->field('menuId')->equals((int)$menuId);
+        }
 
-    if ($statut) {
-    $commandes = $commandesRepository->findBy(['statut' => $statut]);
-    } elseif ($client) {
-    $commandes = $commandesRepository->findByClient($client);
-    } else {
-    $commandes = $commandesRepository->findAll();
-    }
+        if ($dateDebut && $dateFin) {
+            $builder->match()
+                ->field('date_commande')
+                ->gte(new \DateTime($dateDebut))
+                ->lte(new \DateTime($dateFin));
+        }
 
-    $avis = $avisRepository->findBy(['statut' => Avis::STATUT_EN_ATTENTE]);
+        $statsParMenu = $builder
+            ->group()
+            ->field('id')->expression('$menuId')
+            ->field('titre')->first('$titre')
+            ->field('nombreCommandes')->sum(1)
+            ->field('chiffreAffaires')->sum('$prix_total')
+            ->execute()
+            ->toArray();
+
+        if ($statut) {
+            $commandes = $commandesRepository->findBy(['statut' => $statut]);
+        } elseif ($client) {
+            $commandes = $commandesRepository->findByClient($client);
+        } else {
+            $commandes = $commandesRepository->findAll();
+        }
+
+        $avis = $avisRepository->findBy(['statut' => Avis::STATUT_EN_ATTENTE]);
 
 
         return $this->render('admin/index.html.twig', [
@@ -83,7 +83,7 @@ final class AdminController extends AbstractController
             'menus' => $menuRepository->findAll(),
         ]);
     }
-    
+
     #[Route('/admin/employe/creer', name: 'app_creer_employe')]
     public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, Security $security, EntityManagerInterface $entityManager, MailerInterface $mailer): Response
     {
@@ -110,14 +110,14 @@ final class AdminController extends AbstractController
             $entityManager->flush();
 
             $email = (new TemplatedEmail())
-             ->from('contact@vite-et-gourmand.fr')
-             ->to($user->getEmail())
-             ->subject('bienvenu')
-             ->htmlTemplate('emails/bienvenu.html.twig')
-             ->context(['user' => $user]);
+                ->from('contact@vite-et-gourmand.fr')
+                ->to($user->getEmail())
+                ->subject('bienvenu')
+                ->htmlTemplate('emails/bienvenu.html.twig')
+                ->context(['user' => $user]);
             $mailer->send($email);
 
-            
+
             return $this->redirectToRoute('app_admin');
         }
 
@@ -127,20 +127,26 @@ final class AdminController extends AbstractController
     }
 
     #[Route('/admin/employe/{id}/desactiver', name: 'app_desactiver_employe')]
-    public function desactiver(int $id, EntityManagerInterface $entityManager, UserRepository $userRepository): Response
+    public function desactiver(int $id, EntityManagerInterface $entityManager, UserRepository $userRepository, Request $request): Response
     {
         $user = $userRepository->find($id);
-        if (!$user){
+        if (!$this->isCsrfTokenValid('desactiver' . $id, $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$user) {
             throw $this->createNotFoundException();
+        }
+
+        if (!in_array('ROLE_EMPLOYE', $user->getRoles())) {
+            throw $this->createAccessDeniedException();
         }
         $user->setIsActive(false);
         $user->setRoles([]);
 
-            $entityManager->persist($user);
-            $entityManager->flush();
+        $entityManager->persist($user);
+        $entityManager->flush();
 
-     return $this->redirectToRoute('app_admin');
+        return $this->redirectToRoute('app_admin');
     }
- 
-    
 }

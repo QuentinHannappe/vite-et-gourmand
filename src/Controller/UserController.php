@@ -49,9 +49,13 @@ final class UserController extends AbstractController
     }
 
     #[Route('/profile/commande/{id}/annuler', name: 'app_annuler')]
-    public function annuler(int $id, EntityManagerInterface $entityManager, CommandesRepository $commandesRepository): Response
+    public function annuler(int $id, EntityManagerInterface $entityManager, CommandesRepository $commandesRepository, Request $request): Response
     {
         $commande = $commandesRepository->find($id);
+
+        if (!$this->isCsrfTokenValid('annuler' . $id, $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
 
         if (!$commande) {
             throw $this->createNotFoundException();

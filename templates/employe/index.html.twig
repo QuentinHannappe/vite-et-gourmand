@@ -33,6 +33,7 @@
 
 
                         <form method="POST" action="{{ path('app_statut', {'id': commande.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('statut' ~ commande.id) }}">
                             <select name="statut">
                                 <option value="accepté">Accepté</option>
                                 <option value="en préparation">En préparation</option>
@@ -56,6 +57,7 @@
                         <p><strong>Client :</strong> {{ avis.commande.users.nom }} {{ avis.commande.users.prenom }}</p>
         
                         <form method="POST" action="{{ path('app_valider_avis', {'id': avis.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('avis' ~ avis.id) }}">
                             <select name="statut">
                                 <option value="{{ constant('App\\Entity\\Avis::STATUT_VALIDE') }}">Valider</option>
                                 <option value="{{ constant('App\\Entity\\Avis::STATUT_REFUSE') }}">Refuser</option>

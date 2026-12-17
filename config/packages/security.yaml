@@ -45,7 +45,6 @@ security:
         - { path: ^/employe, roles: ROLE_EMPLOYE }
         - { path: ^/profile, roles: ROLE_USER }
         - { path: ^/commande, roles: ROLE_USER }
-        - { path: ^/profile, roles: ROLE_USER }
         - { path: ^/gestionmenu, roles: ROLE_EMPLOYE }
 when@test:
     security:
